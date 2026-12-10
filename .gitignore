@@ -24,6 +24,8 @@
 !/skills/*/**
 # Anthropic-distributed skills synced by the harness.
 /skills/synced/
+# Skills deleted through the harness, kept until it purges them.
+/skills/.trash/
 
 # Skills kept in version control but not loaded into context. Copy into a
 # project's .claude/skills/ when that project needs them.
