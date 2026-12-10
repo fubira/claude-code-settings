@@ -14,7 +14,6 @@ Migrate work to a fresh session via a small, fact-only handoff file. Designed fo
 **Manual only** — never auto-activate.
 
 - `/handoff` — auto-detects mode (see below)
-- "引き継ぎを書いて", "新しいセッションに移行したい", "ハンドオフ"
 
 ## Mode Detection
 

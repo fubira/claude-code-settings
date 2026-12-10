@@ -13,8 +13,7 @@ Analyze and compact documents that affect context window size. Reduce token usag
 
 **Manual only** — never auto-activate.
 
-- `/compact-context` — run full analysis
-- "コンテキストを整理して", "compact context", "reduce context size"
+- `/context-compactor` — run full analysis
 
 ## Target Files
 

@@ -30,7 +30,7 @@ All entries live under `RESOURCES/AI_KNOWLEDGE/` in the Obsidian vault (vault ro
 ## Recording Process
 
 1. **Detect**: Identify valuable insights during development
-2. **Evaluate**: Assess on 3 axes — Reusability, Impact, Learning Value (record if 2/3 are Medium+)
+2. **Evaluate**: Record it when another project could reuse it and the answer was not obvious from the docs or the code
 3. **Record**: Check category INDEX.md → deduplicate → create entry with front matter per `AI_KNOWLEDGE/FRONTMATTER.md` → update that category's INDEX.md
 4. **User Approval**: Present summary, category, evaluation, and usage examples; create only after approval
 

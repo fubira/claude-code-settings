@@ -1,6 +1,6 @@
 # Journal Review and Organization
 
-Procedure for `/journal-review` and `/journal-cleanup` (and auto-suggested organization when active files exceed 20).
+Procedure for journal review and cleanup, on request or when active files exceed 20.
 
 ## Phase 1: Review (analysis only, no changes)
 

@@ -44,7 +44,7 @@ Safe, high-quality Git commits. Sensitive file exclusion, .gitignore management,
 
    - <description (Japanese OK)>
    ```
-   - 3-5 bullets explaining what/why/impact. No file lists
+   - Bullets explaining what/why/impact, as many as the change needs. No file lists
    - Attribution trailer comes from `attribution.commit` in settings.json — do not write it manually
 3. Confirm with the user only when Phase 2 turned up a CONFIRM-class file, a file that
    should be excluded, or an ambiguous commit scope. Invoking this skill already expresses

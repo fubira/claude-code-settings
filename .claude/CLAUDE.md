@@ -8,7 +8,12 @@ Claude Code のユーザー設定リポジトリ。ここでの作業にだけ�
 
 ## MCP サーバー
 
-利用しない方針のため、誤って追加されたときは掃除する。手順はメモリの「MCP 削除時の掃除ポイント」を参照。
+利用しない方針のため、誤って追加されたときは次の 4 箇所を掃除する（`claude mcp remove <name>` が処理するのは 1. のみ）。
+
+1. `~/.claude.json` の `mcpServers`（サーバー定義）
+2. `~/.claude.json` の `disabledMcpServers`（残骸）
+3. `~/.claude/.claude/settings.local.json` の `enabledMcpjsonServers`
+4. `~/.claude/settings.json` および `settings.local.json` の `permissions.allow` に残る `mcp__<server>__*` パターン
 
 ## Codex 設定との同期
 

@@ -10,7 +10,6 @@ allowed-tools: [Read, Write, Edit, Glob, Grep, AskUserQuestion]
 
 - 機能実装後にドキュメントが未更新
 - README.md が 150 行超
-- Go の public 関数・型に doc コメントが無い
 - 「文章を見直して」「推敲して」「ドキュメント整理」等の依頼
 
 ## Inclusion Gate（書く前の関門）

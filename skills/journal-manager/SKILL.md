@@ -11,7 +11,7 @@ allowed-tools: [Read, Write, Edit, Glob, Grep, Bash, Agent, AskUserQuestion]
 ## Activation Triggers
 
 **Create**: 実験・分析・判断で、既存の恒久ページに収まらない読みが出たとき
-**Organize**: `/journal-review`, `/journal-cleanup`、active が 20 を超えたとき
+**Organize**: 見直し・棚卸しを頼まれたとき、active が 20 を超えたとき
 
 ## Journal Location
 
@@ -48,7 +48,7 @@ allowed-tools: [Read, Write, Edit, Glob, Grep, Bash, Agent, AskUserQuestion]
 書き足し、**ファイルは残す**。正本は昇格先で、この一行が正本の向きを示す。判断の流れを
 1 枚で読み返せる価値は昇格後も残るので、昇格のたびに削除を提案しない。
 
-journal は削除せず、棚卸し（`/journal-cleanup`）で `archives/` へ移す。手順は `references/review.md`。
+journal は削除せず、棚卸しで `archives/` へ移す。手順は `references/review.md`。
 
 ## Directory Structure
 
