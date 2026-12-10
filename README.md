@@ -6,7 +6,7 @@
 
 ```text
 ~/.claude/
-├── CLAUDE.md              # グローバルシステムプロンプト
+├── CLAUDE.md              # グローバルシステムプロンプト（docs/agent-instructions.src.md から生成）
 ├── rules/                 # CLAUDE.md と一緒に毎セッション読み込まれる指示
 ├── skills/                # Personal Skills と Cloudflare / Web 開発スキル
 ├── skills-disabled/       # Git 管理のみ。必要なプロジェクトへコピーして使う

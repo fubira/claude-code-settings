@@ -17,6 +17,6 @@ Claude Code のユーザー設定リポジトリ。ここでの作業にだけ�
 
 ## Codex 設定との同期
 
-`~/.codex/AGENTS.md`（リポジトリ `fubira/codex-agent-settings`）と対になる。ミラー対象セクションは同一文面を保ち、片方を変更したらもう片方も同じターンで更新する。対象範囲と固有差分の対応表は `docs/codex-sync.md`。
+`CLAUDE.md` と `~/.codex/AGENTS.md`（リポジトリ `fubira/codex-agent-settings`）は `docs/agent-instructions.src.md` から `scripts/build-agent-instructions.sh` で生成する。生成物は直接編集しない。手順と固有差分の対応表は `docs/codex-sync.md`。
 
 Skill も両者で対になっている（`~/.claude/skills/` と `~/.codex/skills/`）。片方の運用ルールを変えたら、対応する Skill も同じターンで揃える。

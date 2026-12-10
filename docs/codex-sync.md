@@ -1,19 +1,29 @@
 # Codex 設定との同期
 
-`~/.claude/CLAUDE.md` と `~/.codex/AGENTS.md`（リポジトリ `fubira/codex-agent-settings`）は対になる。
-両者が同じ判断をするよう、ミラー対象セクションは同一文面を保つ。片方を変更したらもう片方も同じターンで更新する。
+`~/.claude/CLAUDE.md` と `~/.codex/AGENTS.md`（リポジトリ `fubira/codex-agent-settings`）は、`docs/agent-instructions.src.md` から生成する。生成物は直接編集しない。
 
-## ミラー対象
+## 編集手順
 
-基本情報 / 出力スタイル / 報告と分解の形 / Personal Skills（起動方針の段落のみ）/ アシスト対象 /
-作業方針（コーディング・テスト・能力の能動的活用・委譲・軽微な判断の自律実行・行動規範）/
-技術スタック / Git / ドキュメント・コメント / Obsidian
+1. `docs/agent-instructions.src.md` を編集する
+2. `scripts/build-agent-instructions.sh` を実行し、両方の生成物を書き出す
+3. `~/.claude` と `~/.codex` のそれぞれでコミットする
 
-## ミラーしない（ハーネス固有）
+`scripts/build-agent-instructions.sh --check` は書き込まずに生成結果と現在のファイルを比べ、ずれていれば exit 1 を返す。
 
-Bash ツール節、CLAUDE.md とメモリの管理ポリシー、MCP サーバー、同期節そのもの。
+## 印の書き方
 
-Plugins・MCP の掃除手順・同期の詳細は `~/.claude/.claude/CLAUDE.md`（設定リポジトリのプロジェクト指示）に置く。ユーザー設定の CLAUDE.md には載せない。
+印の外の行は両方に入る。片方にだけ入れる行は次の行で囲む。印は行全体で書き、入れ子にしない。
+
+```markdown
+<!-- @claude -->
+Claude Code だけに入る行
+<!-- @end -->
+<!-- @codex -->
+Codex だけに入る行
+<!-- @end -->
+```
+
+Plugins・MCP の掃除手順は `~/.claude/.claude/CLAUDE.md`（設定リポジトリのプロジェクト指示）に置き、src には載せない。
 
 ## 固有差分の対応表
 
