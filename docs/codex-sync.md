@@ -23,7 +23,7 @@ Codex だけに入る行
 <!-- @end -->
 ```
 
-Plugins・MCP の掃除手順は `~/.claude/.claude/CLAUDE.md`（設定リポジトリのプロジェクト指示）に置き、src には載せない。
+Plugin の管理は `~/.claude/.claude/CLAUDE.md`（設定リポジトリのプロジェクト指示）に置き、src には載せない。
 
 ## 固有差分の対応表
 
