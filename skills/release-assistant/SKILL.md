@@ -10,7 +10,6 @@ Automate release workflows: Lint → Build → Test → Version Bump → Tag →
 
 ## Activation Triggers
 
-- "release", "version bump"
 - `/patch-release` → Patch Release flow
 
 ## Project Type Detection

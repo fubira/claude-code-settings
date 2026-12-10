@@ -9,12 +9,6 @@ disable-model-invocation: true
 
 Migrate work to a fresh session via a small, fact-only handoff file. Designed for recovery from context corruption: the handoff must be reconstructable from primary sources, never from the model's narrative memory of the session.
 
-## Activation Triggers
-
-**Manual only** — never auto-activate.
-
-- `/handoff` — auto-detects mode (see below)
-
 ## Mode Detection
 
 Check for `.claude/handoff.md` in the current project root (`git rev-parse --show-toplevel`, fall back to cwd).

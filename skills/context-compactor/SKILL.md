@@ -9,12 +9,6 @@ disable-model-invocation: true
 
 Analyze and compact documents that affect context window size. Reduce token usage while preserving essential information.
 
-## Activation Triggers
-
-**Manual only** — never auto-activate.
-
-- `/context-compactor` — run full analysis
-
 ## Target Files
 
 | Target | Path Pattern | Description |

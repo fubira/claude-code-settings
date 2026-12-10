@@ -8,14 +8,6 @@ allowed-tools: [Read, Bash, Glob, Grep, AskUserQuestion]
 
 Review code changes for quality, security, and performance. Provide structured, actionable feedback.
 
-## Activation Triggers
-
-- "review this code" and similar explicit requests
-- Before PR creation
-- Re-checking a diff that answers earlier review findings
-
-Routine branch review belongs to the built-in `/code-review`. Do not run after ordinary edits.
-
 ## Review Areas
 
 1. **Correctness**: Logic, bugs, edge cases, boundary values

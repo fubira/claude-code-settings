@@ -1,16 +1,10 @@
 ---
 name: doc-rules
-description: Documentation rules — what earns a place on the page, plus structure, length, style, and how-to writing. Use when writing or revising a README, CLAUDE.md, INSTALL, how-to, design note, knowledge entry or release note, or when asked to review prose for AI-tone or trim it down. Do not use for code comments or commit messages in ordinary edits.
+description: Documentation rules — what earns a place on the page, plus structure, length, style, and how-to writing. Use when writing or revising a README, CLAUDE.md, INSTALL, how-to, design note, knowledge entry or release note, after implementation leaves docs stale, or when asked to review prose for AI-tone or trim it down. Do not use for code comments or commit messages in ordinary edits.
 allowed-tools: [Read, Write, Edit, Glob, Grep, AskUserQuestion]
 ---
 
 # Doc Rules Skill
-
-## Activation Triggers（起動条件）
-
-- 機能実装後にドキュメントが未更新
-- README.md が 150 行超
-- 「文章を見直して」「推敲して」「ドキュメント整理」等の依頼
 
 ## Inclusion Gate（書く前の関門）
 

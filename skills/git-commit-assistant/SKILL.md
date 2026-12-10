@@ -8,10 +8,6 @@ allowed-tools: [Bash, Read, Write, Edit, AskUserQuestion, Grep, Glob]
 
 Safe, high-quality Git commits. Sensitive file exclusion, .gitignore management, Conventional Commits message generation.
 
-## Activation Triggers
-
-- "commit", ".gitignore", push-related requests
-
 ## Workflow
 
 ### Phase 1: Repository Analysis

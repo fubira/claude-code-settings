@@ -8,12 +8,6 @@ allowed-tools: [Read, Write, Glob, Grep, AskUserQuestion]
 
 Manage a structured knowledge base. Progressive disclosure: reference knowledge only when relevant, keeping CLAUDE.md minimal.
 
-## Activation Triggers
-
-- Discovered a reusable solution (automatic)
-- Solved a non-obvious technical problem (automatic)
-- Established a new coding convention or pattern (automatic)
-
 ## Knowledge Base Location
 
 All entries live under `RESOURCES/AI_KNOWLEDGE/` in the Obsidian vault (vault root path is defined in the global CLAUDE.md "Obsidian" section; referred to as `AI_KNOWLEDGE/` below). Global, cross-project — not project-local, and shared with Codex, so keep entries tool-neutral.

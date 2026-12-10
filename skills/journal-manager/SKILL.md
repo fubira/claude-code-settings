@@ -8,11 +8,6 @@ allowed-tools: [Read, Write, Edit, Glob, Grep, Bash, Agent, AskUserQuestion]
 
 **journal は恒久の置き場がまだ無い読みの待機場所。** 昇格しても残し、棚卸しで `archives/` へ移す。
 
-## Activation Triggers
-
-**Create**: 実験・分析・判断で、既存の恒久ページに収まらない読みが出たとき
-**Organize**: 見直し・棚卸しを頼まれたとき、active が 20 を超えたとき
-
 ## Journal Location
 
 - **Path**: `WORK/{ORG}_{PROJECT}/journal/YYYY-MM-DD_HHmm_topic.md`（vault root は global CLAUDE.md の「Obsidian」節）
@@ -48,7 +43,7 @@ allowed-tools: [Read, Write, Edit, Glob, Grep, Bash, Agent, AskUserQuestion]
 書き足し、**ファイルは残す**。正本は昇格先で、この一行が正本の向きを示す。判断の流れを
 1 枚で読み返せる価値は昇格後も残るので、昇格のたびに削除を提案しない。
 
-journal は削除せず、棚卸しで `archives/` へ移す。手順は `references/review.md`。
+journal は削除せず、棚卸しで `archives/` へ移す。active が 20 を超えたら棚卸しを提案する。手順は `references/review.md`。
 
 ## Directory Structure
 

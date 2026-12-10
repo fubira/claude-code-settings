@@ -8,12 +8,6 @@ allowed-tools: [Bash, Read, Glob, Grep, AskUserQuestion]
 
 Execute tests, analyze results, report coverage. Supports Go and Node/Bun.
 
-## Activation Triggers
-
-- After code implementation/modification (automatic)
-- "test coverage", explicit test requests (manual)
-- Before commit or PR creation
-
 ## Workflow
 
 ### Phase 1: Detect project type and runner
