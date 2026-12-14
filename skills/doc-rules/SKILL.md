@@ -25,9 +25,9 @@ allowed-tools: [Read, Write, Edit, Glob, Grep, AskUserQuestion]
 
 ### README.md
 
-- **150 行以内**。現状のみ書く（時系列・変更履歴は書かない）
+- **150 行が目安**。超えるなら、超えた分が無いと読み手が何を誤るかを言えること。現状のみ書く（時系列・変更履歴は書かない）
 - 変動する数値は CI バッジ。ハードコードしない
-- 必須: Overview / Tech stack / Setup / Structure / Features / Dev commands / License
+- 候補: Overview / Tech stack / Setup / Structure / Features / Dev commands / License。載せるのは、無いと読み手が判断を誤るものだけ
 - 禁止: 詳細な技術解説、使わないプラットフォーム情報、冗長な説明
 
 ### CLAUDE.md
@@ -51,7 +51,7 @@ allowed-tools: [Read, Write, Edit, Glob, Grep, AskUserQuestion]
 
    [検出パターン](references/patterns.md)
 
-4. **提示と修正**: 該当箇所と修正案を提示し、承認後に Edit（一括修正はしない）
+4. **適用か報告**: レビューだけを頼まれたら、該当箇所と修正案を挙げる。修正を頼まれたら、その範囲で直接 Edit する（範囲外の一括修正はしない）
 5. **QA**: コードとの整合、リンク、コード例の妥当性を確認
 
 ## Decision Criteria（判断基準）

@@ -2,7 +2,7 @@
 
 ## Summary
 
-One paragraph: scope (files, lines), overall quality, key findings.
+One paragraph: scope (files, lines) and key findings. No praise or overall impressions.
 
 ## Critical Issues
 
@@ -24,10 +24,6 @@ Performance, maintainability, significant improvements. Should address.
 ## Minor Improvements
 
 Style, docs, minor optimizations. Nice to have. One line each.
-
-## Positive Highlights
-
-Acknowledge good practices with file:line references.
 
 ## Next Steps
 

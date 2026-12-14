@@ -22,7 +22,7 @@ Safe, high-quality Git commits. Sensitive file exclusion, .gitignore management,
 - Secrets: `*.key`, `*.pem`, `*credentials*`, `*secret*`, `*password*`, `.env*`
 - MCP config: `.claude.json`, `.mcp.json*`
 - Personal settings: `settings.json`, `settings.local.json`, IDE configs
-- Build artifacts: `node_modules/`, `dist/`, `build/`, `vendor/`, `*.log`, `*.cache`
+- Build artifacts: `node_modules/`, `dist/`, `build/`, `vendor/`, `*.log`, `*.cache` — unless the project already tracks them (e.g. a committed `vendor/`); then changes to them are committed like source
 - OS: `.DS_Store`, `Thumbs.db`
 
 **AUTO_COMMIT (generally safe)**:
@@ -56,12 +56,12 @@ Safe, high-quality Git commits. Sensitive file exclusion, .gitignore management,
 
 ## Sensitive Content Scan
 
-Scan the staged diff before commit:
-- API keys: `[A-Za-z0-9_-]{20,}`
-- Passwords: `password.*=.*`
-- URLs with credentials: `://.*:.*@`
+Scan the added lines of the staged diff before commit:
+- Known key formats: `\bsk-[A-Za-z0-9_-]{20,}`, `ghp_`, `github_pat_`, `xox[bap]-`, `AKIA[0-9A-Z]{16}`, `-----BEGIN .*PRIVATE KEY-----`
+- Secret-named assignments, quoted keys included: `["']?(api[_-]?key|token|secret|password)["']?\s*[:=]\s*\S{8,}` (case-insensitive)
+- URLs with credentials: `://[^/\s:@]+:[^/\s@]+@`
 
-Warn and abort commit on detection.
+A hit is a trigger to read the value, not a verdict. A variable or field reference (`response.token`), an env lookup, or an obvious placeholder is not a secret. A literal credential — or a value you cannot tell apart from one, wherever the file lives — aborts the commit with the file and line reported.
 
 ## Error Handling
 

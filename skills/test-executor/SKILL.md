@@ -22,6 +22,8 @@ Execute tests, analyze results, report coverage. Supports Go and Node/Bun.
 
 Check `package.json` scripts first — respect custom commands. Coverage threshold defaults to 80% (override via project CLAUDE.md).
 
+Scope: for a narrow change, run the focused tests first, without coverage. Run the full suite with coverage when shared behavior, a release, or a coverage check is in scope. Coverage commands write report files (e.g. `coverage.out`): do not leave them in the working tree when the project does not ignore them.
+
 ### Phase 2: Execute
 
 Run detected command. For coverage report:
@@ -37,7 +39,7 @@ Benchmarks only on explicit request (e.g. `go test -bench=. -benchmem ./...`).
 ## Test Results
 
 - Tests: X passed / Y failed
-- Coverage: Z% (threshold: N%)
+- Coverage: Z% (threshold: N%, below/met) — or "not measured", with no verdict on the threshold
 - Verdict: [passing / issues / failing]
 
 ### Package coverage

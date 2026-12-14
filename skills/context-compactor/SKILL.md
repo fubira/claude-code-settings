@@ -15,14 +15,14 @@ Analyze and compact documents that affect context window size. Reduce token usag
 |--------|-------------|-------------|
 | Project Memory | `.claude/projects/*/memory/*.md` | Auto-memory files that grow over time |
 | Project CLAUDE.md | `{project}/CLAUDE.md` | Project-specific instructions |
-| Global CLAUDE.md | `~/.claude/CLAUDE.md` | Global instructions |
+| Global CLAUDE.md | `~/.claude/CLAUDE.md` | Global instructions. Generated: edit `~/.claude/docs/agent-instructions.src.md` and run `~/.claude/scripts/build-agent-instructions.sh` — a direct edit is lost on the next build |
 | Skill files | `~/.claude/skills/*/SKILL.md` | Skill definitions |
 
 ## Workflow
 
 ### Phase 1: Measure
 
-Run `~/.claude/scripts/context-audit.sh` to get a per-file size inventory (CLAUDE.md, per-project MEMORY.md and topic files, each SKILL.md with its frontmatter description size). The script reports raw line/char counts only — for actual context usage, check the built-in `/context` command. Identify the largest contributors from the output.
+Run `~/.claude/scripts/context-audit.sh` to get a per-file size inventory (CLAUDE.md, per-project MEMORY.md and topic files, each SKILL.md with its frontmatter description size). The script reports raw line/byte counts only (bytes, not characters: Japanese text takes 3 bytes per character) — for actual context usage, check the built-in `/context` command. Identify the largest contributors from the output.
 
 ### Phase 2: Analyze
 
@@ -51,7 +51,7 @@ For each file with proposed changes, show:
 
 ### Phase 4: Execute (after approval)
 
-- Apply approved changes only
+- Apply approved changes only. For the global CLAUDE.md, edit the source and rebuild (see Target Files)
 - Show before/after line counts
 - Suggest committing if in a git repo
 

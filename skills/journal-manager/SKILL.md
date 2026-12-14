@@ -22,6 +22,7 @@ allowed-tools: [Read, Write, Edit, Glob, Grep, Bash, Agent, AskUserQuestion]
 | 会話をまたぐ運用状態・判断待ち | auto memory |
 | 方法論・規則・その根拠になる実測値 | `journal/` の親ディレクトリの知見ページ |
 | 数値成績・セグメント分析 | 同上 |
+| 毎回必要なプロジェクト固有の操作ルール | プロジェクトの CLAUDE.md |
 | 汎用的な解法 | `AI_KNOWLEDGE/`（`knowledge-manager` Skill 経由） |
 | コード差分・作業ログ・進捗 | 書かない |
 

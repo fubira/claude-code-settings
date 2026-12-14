@@ -4,7 +4,7 @@ Procedure for journal review and cleanup, on request or when active files exceed
 
 ## Phase 1: Review (analysis only, no changes)
 
-1. Read all files with Explore agent, classify by theme
+1. Read the files and classify by theme. Read them yourself; delegate to an Explore agent only when there are many files
 2. Determine status for each file:
    - **Archive**: Conclusion already reflected elsewhere / superseded by later work / completed TODOs / approach replaced
    - **Consolidate**: 3+ consecutive files on same theme / problem-identification + solution pairs

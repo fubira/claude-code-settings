@@ -43,8 +43,9 @@ Re-raise the original finding rather than closing it, and check the other paths 
 1. **Critical Issues** (must fix): Bugs, vulnerabilities, breaking changes → file:line + fix suggestion
 2. **Important Suggestions** (should address): Performance, maintainability
 3. **Minor Improvements** (nice to have): Style, documentation
-4. **Positive Highlights**: Good implementations
-5. **Next Steps**: Prioritized recommended actions
+4. **Next Steps**: Prioritized recommended actions
+
+Report facts only: no praise or overall impressions.
 
 Template details: `templates/review-report.md`
 
@@ -53,4 +54,4 @@ Template details: `templates/review-report.md`
 - Correctness > cleverness. CLAUDE.md standards > general best practices
 - Provide specific, actionable feedback (file:line + code examples)
 - Investigate why unusual approaches pass tests before flagging them
-- A symptom-only fix is a Critical Issue, even when the reported symptom is gone
+- A symptom-only fix leaves the original finding unresolved at its original severity, even when the reported symptom is gone
