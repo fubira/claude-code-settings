@@ -8,9 +8,7 @@ allowed-tools: [Bash, Read, Write, Edit, Glob, Grep, AskUserQuestion]
 
 Automate release workflows: Lint → Build → Test → Version Bump → Tag → Push.
 
-## Activation Triggers
-
-- `/patch-release` → Patch Release flow
+The tag must point at exactly the commit that passed the checks, including the version bump. Pushing the tag starts the production deploy.
 
 ## Project Type Detection
 
@@ -31,9 +29,10 @@ Git tag format is `vX.Y.Z` for all types.
 
 1. `git status` — abort if uncommitted changes
 2. Run project's lint / build / test commands (check `package.json` scripts, `Makefile`, or standard defaults like `go build ./...` / `go test ./...`)
-   - **lint** failure: try auto-fix (`--write` etc.), abort if not fixable
+   - **lint** failure: try auto-fix (`--write` etc.), abort if not fixable. An auto-fix leaves a diff: show it, commit it as its own `style:` commit after user confirmation, then rerun all checks from step 1
    - **build** failure: abort
-   - **test** failure: abort (skip phase if no test target defined)
+   - **test** failure: abort. Skip only when the project defines no test target, and say so in the summary
+3. `git status` again — the tree must still be clean so the commit to be tagged equals the tree that passed
 
 ### Phase 2: Version Analysis
 
@@ -52,27 +51,22 @@ Git tag format is `vX.Y.Z` for all types.
 1. Propose new version, get user confirmation (override allowed)
 2. Node/Rust: Edit manifest file. Go: skip file edit
 3. Commit (Node/Rust only) with subject `chore(release): Bump version to X.Y.Z`
-   (format and trailer per git-commit-assistant), then `git tag vX.Y.Z`
+   (format and trailer per git-commit-assistant)
+4. Node/Rust: confirm the commit succeeded, then rerun all Phase 1 checks (lint / build / test and the clean-tree check) on it — the version edit changes check input. Abort on failure
+5. Record the verified commit: `git rev-parse HEAD`. Tag that ID explicitly: `git tag vX.Y.Z <verified-sha>`
 
 ### Phase 4: Push
 
-1. Confirm push with user (show branch name and tag)
-2. `git push origin <branch> && git push origin vX.Y.Z`
-3. Show release summary, prompt to check CI/CD pipeline
-
-## Patch Release (`/patch-release`)
-
-Simplified flow for bug-fix-only releases (no `feat` commits).
-
-- Skip version analysis (always PATCH)
-- Tests optional (build includes type checking for Node)
-- Skip changelog, minimize confirmation steps
+1. Confirm push with user: show branch name, tag, verified commit ID, and that pushing the tag starts the production deploy
+2. `git rev-parse vX.Y.Z^{commit}` must equal the verified commit ID — abort otherwise
+3. `git push origin <verified-sha>:refs/heads/<branch> && git push origin vX.Y.Z` (pushing the ID, not the branch name, publishes nothing past the approved commit; the `&&` stops the tag push if the branch push fails)
+4. Show release summary, prompt to check CI/CD pipeline
 
 ## Error Handling
 
 | Error | Action |
 |-------|--------|
-| Lint failure | Auto-fix with `--write` → abort if not fixable |
+| Lint failure | Auto-fix with `--write` → commit the fix after confirmation and rerun all checks → abort if not fixable |
 | Test/Build failure | Abort, prompt to fix |
 | Uncommitted changes | Suggest commit/stash, abort |
 | Tag already exists | Abort, suggest delete or different version |

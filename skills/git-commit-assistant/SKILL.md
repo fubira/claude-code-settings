@@ -1,6 +1,6 @@
 ---
 name: git-commit-assistant
-description: Stages and commits changes safely in any repository. Use when the user asks to commit, or when a commit would include untracked or sensitive files (credentials, MCP configs, personal settings). Writes Conventional Commits messages with a Japanese explanation. Do not use to merely inspect git status or a diff.
+description: Stages and commits changes safely in any repository — classifies untracked files, keeps out sensitive files (credentials, MCP configs, personal settings) and changes from other work. Use when the user asks to commit. Writes Conventional Commits messages with a Japanese explanation. Do not use to merely inspect git status or a diff.
 allowed-tools: [Bash, Read, Write, Edit, AskUserQuestion, Grep, Glob]
 ---
 
@@ -13,7 +13,8 @@ Safe, high-quality Git commits. Sensitive file exclusion, .gitignore management,
 ### Phase 1: Repository Analysis
 
 1. `git status --porcelain` + `git branch --show-current` to check state
-2. Read `.gitignore`, suggest missing required patterns
+2. `git diff --cached --name-only` — if files outside the requested change are already staged, stop and ask. Staging more files does not remove them from the commit
+3. Read `.gitignore`, suggest missing required patterns
 
 ### Phase 2: File Classification
 
@@ -43,18 +44,19 @@ Safe, high-quality Git commits. Sensitive file exclusion, .gitignore management,
    - Bullets explaining what/why/impact, as many as the change needs. No file lists
    - Attribution trailer comes from `attribution.commit` in settings.json — do not write it manually
 3. Confirm with the user only when Phase 2 turned up a CONFIRM-class file, a file that
-   should be excluded, or an ambiguous commit scope. Invoking this skill already expresses
-   intent to commit, so an unambiguous commit proceeds without a separate approval step.
+   should be excluded, or an ambiguous commit scope. The user's commit request is the
+   approval, so an unambiguous commit proceeds without a separate approval step.
 
 ### Phase 4: Commit & Push
 
 1. Stage with `git add` / `git rm`
-2. Commit using heredoc, verify success
-3. Push only after user confirmation
+2. Read `git diff --cached`: every staged change, not just every file name, must belong to the requested change. If a file also holds edits from other work, stop and ask — do not split hunks unless the user asks. Run the Sensitive Content Scan on the same diff (this covers the contents of newly added files)
+3. Commit using heredoc, verify success
+4. Push only after user confirmation
 
 ## Sensitive Content Scan
 
-Scan diff before commit:
+Scan the staged diff before commit:
 - API keys: `[A-Za-z0-9_-]{20,}`
 - Passwords: `password.*=.*`
 - URLs with credentials: `://.*:.*@`
