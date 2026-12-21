@@ -25,8 +25,8 @@ All entries live under `RESOURCES/AI_KNOWLEDGE/` in the Obsidian vault (vault ro
 
 1. **Detect**: Identify valuable insights during development
 2. **Evaluate**: Record it when another project could reuse it and the answer was not obvious from the docs or the code
-3. **Record**: Check category INDEX.md → deduplicate → create entry with front matter per `AI_KNOWLEDGE/FRONTMATTER.md` → update that category's INDEX.md
-4. **User Approval**: Present summary, category, evaluation, and usage examples; create only after approval
+3. **User Approval**: Check category INDEX.md and deduplicate, then present summary, category, evaluation, and usage examples. Skip only when the user explicitly asked to record it
+4. **Record**: After approval, create the entry with front matter per `AI_KNOWLEDGE/FRONTMATTER.md` → update that category's INDEX.md
 
 ## Entry Structure
 

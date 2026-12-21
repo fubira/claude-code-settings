@@ -51,8 +51,8 @@ git config core.hooksPath .githooks
 | [`handoff`](skills/handoff/SKILL.md) | Session migration for context corruption recovery. | 手動 |
 | [`journal-manager`](skills/journal-manager/SKILL.md) | Writes and maintains work journals under WORK/ in the Obsidian vault. | 自動 |
 | [`knowledge-manager`](skills/knowledge-manager/SKILL.md) | Records and retrieves the AI_KNOWLEDGE base in the Obsidian vault (patterns, troubleshooting, best practices). | 自動 |
-| [`release-assistant`](skills/release-assistant/SKILL.md) | Runs the release workflow for Node/Bun and Go projects — version bump from commit history, mandatory lint/build/test, then tag creation and push. | 自動 |
-| [`test-executor`](skills/test-executor/SKILL.md) | Runs tests for Go and Node/Bun projects, interprets failures, and reports coverage against this user's targets. | 自動 |
+| [`release-assistant`](skills/release-assistant/SKILL.md) | Runs the release workflow for Node/Bun, Go and Rust projects — version bump from commit history, mandatory lint/build/test, then tag creation and push. | 自動 |
+| [`test-executor`](skills/test-executor/SKILL.md) | Runs tests for Go, Node/Bun and Rust projects, interprets failures, and reports coverage against this user's targets. | 自動 |
 <!-- END GENERATED: personal-skills -->
 
 ## 読み込まない Skill（skills-disabled）
