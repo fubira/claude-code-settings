@@ -35,7 +35,7 @@ Plugin の管理は `~/.claude/.claude/CLAUDE.md`（設定リポジトリのプ�
 | サブエージェント定義 | `~/.claude/agents/*.md` | `~/.codex/agents/*.toml` |
 | サブエージェント呼び出し | `Agent` ツール | `spawn_agent` |
 | Herdr 操作手順 | `herdr` Skill | `AGENTS.md` の「委譲」節に直接記載 |
-| 軽量モデルの表現 | Sonnet / Haiku | 軽量モデル |
+| Claude Code の system prompt・ツール説明と同じ内容の規則（Read 前の編集禁止、委譲の一般論、軽微な判断の自律実行、失敗の報告、指示の出所確認） | 載せない | `AGENTS.md` に記載 |
 | リリース Skill | `release-assistant` | `release` |
 | 異常時のセッション復旧 | `/rewind` または `/handoff` | 新しいセッションへ移行し、一次情報から再開 |
 | メモリ | `MEMORY.md` 全行が常時プロンプトに載る（80行予算） | `memories/` + SQLite、関連時に検索注入 |
