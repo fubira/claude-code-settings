@@ -8,12 +8,14 @@
 ~/.claude/
 ├── CLAUDE.md              # グローバルシステムプロンプト（docs/agent-instructions.src.md から生成）
 ├── rules/                 # CLAUDE.md と一緒に毎セッション読み込まれる指示
-├── skills/                # Personal Skills と Cloudflare / Web 開発スキル
+├── skills/                # Personal Skills
 ├── skills-disabled/       # Git 管理のみ。必要なプロジェクトへコピーして使う
 ├── agents/                # サブエージェント定義
 ├── docs/                  # CLAUDE.md から参照する補足ドキュメント
-├── scripts/               # ユーティリティスクリプト
-├── settings.example.json  # permissions / statusLine テンプレート
+├── hooks/                 # settings.json の hooks から呼ぶスクリプト
+├── scripts/               # 生成スクリプトとユーティリティ
+├── .githooks/             # このリポジトリの pre-commit（生成物のずれを止める）
+├── settings.example.json  # permissions / hooks / statusLine テンプレート
 └── .gitignore
 ```
 
@@ -28,7 +30,10 @@ git remote add origin <repository-url>
 git fetch origin
 git reset --hard origin/main   # 既存の CLAUDE.md・skills/ は上書きされる
 cp settings.example.json settings.json  # 任意。既存の settings.json がある場合は手でマージする
+git config core.hooksPath .githooks
 ```
+
+生成物（`CLAUDE.md`・README の Skill 表・`settings.example.json`）は直接編集しない。生成元を変えたら `scripts/` の該当スクリプトを実行する。ずれていると pre-commit が `scripts/check-generated.sh` で止める。
 
 ## Personal Skills
 
@@ -39,28 +44,27 @@ cp settings.example.json settings.json  # 任意。既存の settings.json が�
 <!-- BEGIN GENERATED: personal-skills -->
 | Skill | Description | 起動 |
 |-------|-------------|------|
-| [`code-reviewer`](skills/code-reviewer/SKILL.md) | Assists with code review by analyzing code changes for quality, best practices, security, and potential issues. | 自動 |
+| [`code-reviewer`](skills/code-reviewer/SKILL.md) | Reviews a diff against this user's standards, above all whether a fix addresses the violated invariant or only silences its symptom. | 自動 |
 | [`context-compactor`](skills/context-compactor/SKILL.md) | Analyzes and compacts context-affecting documents (project memory, CLAUDE.md, skill files) to reduce token usage and compaction frequency. | 手動 |
-| [`doc-rules`](skills/doc-rules/SKILL.md) | Documentation rules — structure, length, style, and how-to writing. | 自動 |
-| [`git-commit-assistant`](skills/git-commit-assistant/SKILL.md) | Assists with careful Git commits in any repository. | 自動 |
+| [`doc-rules`](skills/doc-rules/SKILL.md) | Documentation rules — what earns a place on the page, plus structure, length, style, and how-to writing. | 自動 |
+| [`git-commit-assistant`](skills/git-commit-assistant/SKILL.md) | Stages and commits changes safely in any repository — classifies untracked files, keeps out sensitive files (credentials, MCP configs, personal settings) and changes from other work. | 自動 |
 | [`handoff`](skills/handoff/SKILL.md) | Session migration for context corruption recovery. | 手動 |
-| [`journal-manager`](skills/journal-manager/SKILL.md) | Creates and manages Obsidian work journals. | 自動 |
-| [`knowledge-manager`](skills/knowledge-manager/SKILL.md) | Manages a structured knowledge base of patterns, troubleshooting guides, best practices, and workflows. | 自動 |
-| [`refactoring-assistant`](skills/refactoring-assistant/SKILL.md) | Assists with code refactoring by detecting code smells, suggesting improvements, and providing refactoring patterns. | 自動 |
-| [`release-assistant`](skills/release-assistant/SKILL.md) | Automates and ensures reliable release workflows with automatic version bump based on commit history, mandatory lint/build/test execution before release, and safe tag creation and push. | 自動 |
-| [`test-executor`](skills/test-executor/SKILL.md) | Executes tests, analyzes results, and reports coverage for Go and Node/Bun projects. | 自動 |
+| [`journal-manager`](skills/journal-manager/SKILL.md) | Writes and maintains work journals under WORK/ in the Obsidian vault. | 自動 |
+| [`knowledge-manager`](skills/knowledge-manager/SKILL.md) | Records and retrieves the AI_KNOWLEDGE base in the Obsidian vault (patterns, troubleshooting, best practices). | 自動 |
+| [`release-assistant`](skills/release-assistant/SKILL.md) | Runs the release workflow for Node/Bun and Go projects — version bump from commit history, mandatory lint/build/test, then tag creation and push. | 自動 |
+| [`test-executor`](skills/test-executor/SKILL.md) | Runs tests for Go and Node/Bun projects, interprets failures, and reports coverage against this user's targets. | 自動 |
 <!-- END GENERATED: personal-skills -->
 
-## Cloudflare / Web 開発スキル
+## 読み込まない Skill（skills-disabled）
 
-該当する開発タスクで起動する。Cloudflare 公式ドキュメント参照を優先する構成。
+Claude Code には読み込まれない。使うプロジェクトの `.claude/skills/` へコピーする。
 
-<!-- BEGIN GENERATED: vendored-skills -->
-| Skill | Description | 起動 |
-|-------|-------------|------|
-| [`workers-best-practices`](skills/workers-best-practices/SKILL.md) | Reviews and authors Cloudflare Workers code against production best practices. | 自動 |
-| [`wrangler`](skills/wrangler/SKILL.md) | Cloudflare Workers CLI for deploying, developing, and managing Workers, KV, R2, D1, Vectorize, Hyperdrive, Workers AI, Containers, Queues, Workflows, Pipelines, and Secrets Store. | 自動 |
-<!-- END GENERATED: vendored-skills -->
+<!-- BEGIN GENERATED: disabled-skills -->
+| Skill | Description |
+|-------|-------------|
+| [`workers-best-practices`](skills-disabled/workers-best-practices/SKILL.md) | Reviews and authors Cloudflare Workers code against production best practices. |
+| [`wrangler`](skills-disabled/wrangler/SKILL.md) | Cloudflare Workers CLI for deploying, developing, and managing Workers, KV, R2, D1, Vectorize, Hyperdrive, Workers AI, Containers, Queues, Workflows, Pipelines, and Secrets Store. |
+<!-- END GENERATED: disabled-skills -->
 
 ## Knowledge
 

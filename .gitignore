@@ -18,6 +18,14 @@
 !/scripts/
 !/scripts/**
 
+# Hook scripts referenced from settings.json.
+!/hooks/
+!/hooks/**
+
+# Git hooks for this repository (enabled with core.hooksPath).
+!/.githooks/
+!/.githooks/**
+
 # User-maintained skills and their templates.
 !/skills/
 !/skills/*/

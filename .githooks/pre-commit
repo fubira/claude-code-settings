@@ -1,0 +1,4 @@
+#!/bin/bash
+# 生成物が生成元とずれたままコミットされるのを止める。
+# 有効化: git config core.hooksPath .githooks
+exec "$(git rev-parse --show-toplevel)/scripts/check-generated.sh"
