@@ -5,9 +5,8 @@
 ```
 <type>(<scope>): <subject>
 
-- <bullet point 1: what changed>
-- <bullet point 2: why the change was needed>
-- <bullet point 3: impact or benefits>
+- <why the change is needed: the problem it solves>
+- <further reason, only if there is one>
 ```
 
 **Attribution trailer**: appended automatically per `attribution.commit` in `~/.claude/settings.json`. Do not write it manually in the message.
@@ -31,30 +30,28 @@
 
 - Use imperative mood: "add" not "added" or "adds"
 - No period at the end
-- Max 50 characters
 - Be specific but concise
 
 ## Body Guidelines
 
-**Include**:
-- **What** changed (high-level)
-- **Why** the change was needed
-- **Impact** or benefits
+Write **why** the change is needed: the problem, or the condition that causes it. The subject already says what changed.
 
 **Avoid**:
 - File lists (git tracks this)
 - Line-by-line changes (use `git show`)
+- Unmeasured claims of improvement ("保守性が向上")
 
 ## Examples
+
+Illustrative. The number of bullets follows the reasons, not the examples.
 
 ### Feature Addition
 
 ```
 feat(knowledge): add knowledge management system
 
-- 知見管理システムを導入し、Global CLAUDE.mdの肥大化を防止
-- Progressive Disclosure: 必要な知見のみを必要な時に読み込む仕組み
-- 4つのカテゴリで構造化: Patterns, Troubleshooting, Best Practices, Workflows
+- 知見を CLAUDE.md に書き足すと、使わない会話でも毎回読み込まれる
+- 知見の多くは特定の場面でしか要らず、必要なときに読めば足りる
 ```
 
 ### Bug Fix
@@ -62,8 +59,7 @@ feat(knowledge): add knowledge management system
 ```
 fix(parser): handle null values in JSON parsing
 
-- JSON.parse が null 値を含む配列で失敗する問題を修正
-- エッジケースのテストを追加して再発を防止
+- null を含む配列を読むと例外になり、後続の処理が止まる
 ```
 
 ### Refactoring
@@ -71,8 +67,7 @@ fix(parser): handle null values in JSON parsing
 ```
 refactor(api): extract validation logic into separate module
 
-- バリデーションロジックを専用モジュールに分離し、再利用性を向上
-- 各エンドポイントのコードが簡潔になり、保守性が改善
+- 同じ検証を各エンドポイントが別々に持ち、規則を変えるたびに全箇所の修正が要る
 ```
 
 ## Anti-Patterns

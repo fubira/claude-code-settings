@@ -63,5 +63,5 @@ Classification rules (MUST preserve / Safe to compact / Requires user judgment) 
 
 - Never delete without showing what will be removed
 - Preserve meaning even when reducing words
-- When in doubt, keep — false deletion is worse than slight verbosity
+- When in doubt, propose cutting it: information overload costs more than a lost detail. The MUST preserve list in `references/rules.md` still applies
 - This skill does NOT auto-activate — context growth is normal and expected

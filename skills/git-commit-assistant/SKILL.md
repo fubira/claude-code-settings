@@ -37,11 +37,11 @@ Safe, high-quality Git commits. Sensitive file exclusion, .gitignore management,
 1. Analyze changes from `git diff --cached` and `git status`
 2. Generate Conventional Commits message:
    ```
-   <type>(<scope>): <subject>  ← English, max 50 chars, imperative
+   <type>(<scope>): <subject>  ← English, imperative, one line
 
    - <description (Japanese OK)>
    ```
-   - Bullets explaining what/why/impact, as many as the change needs. No file lists
+   - Bullets explaining why the change is needed, as many as it takes. The subject already says what changed. No file lists, no unmeasured claims of improvement
    - Attribution trailer comes from `attribution.commit` in settings.json — do not write it manually
 3. Confirm with the user only when Phase 2 turned up a CONFIRM-class file, a file that
    should be excluded, or an ambiguous commit scope. The user's commit request is the
@@ -52,7 +52,7 @@ Safe, high-quality Git commits. Sensitive file exclusion, .gitignore management,
 1. Stage with `git add` / `git rm`
 2. Read `git diff --cached`: every staged change, not just every file name, must belong to the requested change. If a file also holds edits from other work, stop and ask — do not split hunks unless the user asks. Run the Sensitive Content Scan on the same diff (this covers the contents of newly added files)
 3. Commit using heredoc, verify success
-4. Push only after user confirmation
+4. Push when the request includes it. Otherwise ask before pushing
 
 ## Sensitive Content Scan
 

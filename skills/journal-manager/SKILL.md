@@ -1,6 +1,6 @@
 ---
 name: journal-manager
-description: Writes and maintains work journals under WORK/ in the Obsidian vault. Use after an experiment or analysis produces a reading that has no permanent home yet, and when consolidating or promoting existing journals. Do not use for ordinary implementation work, progress logs, or findings that already have a destination.
+description: Writes and maintains work journals under WORK/ in the Obsidian vault. Use after an experiment or analysis produces a reading that has no permanent home yet, when the user asks to log work in the vault, and when consolidating or promoting existing journals. Do not use for ordinary implementation work, for progress logs the user did not ask for, or for findings that already have a destination.
 allowed-tools: [Read, Write, Edit, Glob, Grep, Bash, Agent, AskUserQuestion]
 ---
 
@@ -24,12 +24,13 @@ allowed-tools: [Read, Write, Edit, Glob, Grep, Bash, Agent, AskUserQuestion]
 | 数値成績・セグメント分析 | 同上 |
 | 毎回必要なプロジェクト固有の操作ルール | プロジェクトの CLAUDE.md |
 | 汎用的な解法 | `AI_KNOWLEDGE/`（`knowledge-manager` Skill 経由） |
-| コード差分・作業ログ・進捗 | 書かない |
+| コード差分 | 書かない（Git が持つ） |
+| 作業ログ・進捗 | 指示されたときだけ `journal/` に書く |
 
 ## 書き方
 
 - 1 ファイル 1 トピック。数値は表で
-- 否定した命題（自分の誤りの記録）・検討経緯・将来予定は載せない
+- 否定した命題（自分の誤りの記録）・検討経緯・将来予定は載せない。例外は「判断」の型で、選択肢と判断の理由を書く
 
 ### 型
 

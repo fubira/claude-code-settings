@@ -6,18 +6,14 @@ allowed-tools: [Read, Bash, Glob, Grep, AskUserQuestion]
 
 # Code Reviewer Skill
 
-Review code changes for quality, security, and performance. Provide structured, actionable feedback.
+Review the diff for bugs, security holes and performance problems, and check the areas below on top of that.
 
 ## Review Areas
 
-1. **Correctness**: Logic, bugs, edge cases, boundary values
-2. **Quality**: Language idioms, DRY, early return, duplication, structured params (TS: RORO)
-3. **Type Safety**: Type annotations, null/undefined, off-by-one
-4. **Performance**: Unnecessary allocations, parallelization opportunities, data structure choice
-5. **Security**: Input validation, SQLi/XSS, secrets handling
-6. **Testing**: Coverage for new code paths, edge case tests
-7. **Project Compliance**: CLAUDE.md standards, consistency with existing patterns
-8. **Root-cause adequacy** (when the diff responds to a prior finding): does the fix address the violated invariant, or only its symptom?
+1. **House style**: DRY, early return, structured params (TS: RORO)
+2. **Testing**: new code paths and boundary values are covered
+3. **Project Compliance**: CLAUDE.md standards, consistency with existing patterns
+4. **Root-cause adequacy** (when the diff responds to a prior finding): does the fix address the violated invariant, or only its symptom?
 
 ## Workflow
 

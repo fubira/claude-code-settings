@@ -1,12 +1,12 @@
 ---
 name: test-executor
-description: Runs tests for Go, Node/Bun and Rust projects, interprets failures, and reports coverage against this user's targets. Use when asked to run or fix tests, or when a change needs verification before being called done. Do not use to read or write test files.
+description: Runs tests for Go, Node/Bun and Rust projects, interprets failures, and reports coverage against this user's targets. Use when asked to run tests or explain why they fail, or when a change needs verification before being called done. Do not use to read or write test files.
 allowed-tools: [Bash, Read, Glob, Grep, AskUserQuestion]
 ---
 
 # Test Executor Skill
 
-Execute tests, analyze results, report coverage. Supports Go and Node/Bun.
+Execute tests, analyze results, report coverage. Supports Go, Node/Bun and Rust.
 
 ## Workflow
 
