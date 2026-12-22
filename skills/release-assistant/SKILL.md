@@ -39,11 +39,12 @@ Git tag format is `vX.Y.Z` for all types.
 1. Determine current version:
    - Node: `package.json` + latest `v*` tag
    - Go: latest `v*` tag only
+   - Rust: `Cargo.toml` + latest `v*` tag
 2. Analyze commits: `git log <last-tag>..HEAD --format='%s%n%b'` — subject and body, since `BREAKING CHANGE:` lives in the footer
 3. Determine bump type (Conventional Commits, scope optional — `feat(parser):` counts as `feat`):
    - **MAJOR**: a `BREAKING CHANGE:` or `BREAKING-CHANGE:` footer, or `type!:` / `type(scope)!:` present
    - **MINOR**: `feat` present (no breaking)
-   - **PATCH**: only `fix`/`refactor`/`docs`/`chore`
+   - **PATCH**: none of the above (`fix`/`perf`/`refactor`/`docs`/`style`/`test`/`build`/`ci`/`chore`)
    - If the history does not follow Conventional Commits, do not infer: ask the user for the version
 4. Group commits by type, present summary to user
 
