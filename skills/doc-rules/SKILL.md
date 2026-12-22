@@ -35,12 +35,6 @@ allowed-tools: [Read, Write, Edit, Glob, Grep, AskUserQuestion]
 - prescriptive（「〜する」）。理想状態を書き、現状報告にしない
 - 開発ルールは CLAUDE.md、使い方は README.md（関心の分離）
 
-### コメント
-
-- **Go**: public の関数・型に必須（関数名で始める）。why を書く
-- **TS**: public API に JSDoc。型で自明なら省く
-- 共通: 現在の挙動のみ。actionable な TODO/FIXME だけ残す
-
 ## Workflow（作業手順）
 
 構造 → 文体の順にかける。構造を直してから語り口を整える。
